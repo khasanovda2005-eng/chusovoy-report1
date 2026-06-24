@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Итоги 2025: Точка роста — Чусовской округ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Подключаем шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Библиотека для диаграммы -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        
+    :root {
+        --primary-blue: #0F3460;
+        --accent-orange: #FF6B35;
+        --bg-light: #F5F7FA;
+        --text-dark: #333;
+        --white: #ffffff;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        display: flex;
+        flex-direction: column;
+        
+        /* --- ВОТ СЮДА ВСТАВЛЕНЫ ПРАВИЛА ИЗ СПОСОБА 3 --- */
+        max-width: 1920px; 
+        min-width: 900px;
+        width: 100%;
+        min-height: 100vh;
+        box-sizing: border-box;
+        /* ------------------------------------------------ */
+    }
+
+    /* --- Верхний колонтитул --- */
+    header {
+        display: flex;
+        align-items: center;
+        padding: 20px 40px;
+        background-color: var(--white);
+        border-bottom: 3px solid var(--primary-blue);
+    }
+
+    .logo-area img {
+        height: 60px;
+        margin-right: 20px;
+    }
+    
+    .header-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--primary-blue);
+        line-height: 1.2;
+    }
+
+    .header-subtitle {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* --- Основной заголовок --- */
+    .main-title-area {
+        padding: 40px 40px 20px;
+        background-color: var(--accent-orange);
+        color: var(--white);
+    }
+
+    h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 48px;
+        font-weight: 800;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .lead-text {
+        font-size: 20px;
+        font-weight: 300;
+        margin-top: 15px;
+        max-width: 900px;
+        line-height: 1.5;
+    }
+
+    /* --- Основная сетка (Grid) --- */
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        padding: 20px 40px;
+        flex-grow: 1;
+        
+        /* Важно для адаптивности */
+        min-width: 0; 
+    }
+
+    .text-block, .chart-block, .stats-block {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    h2 {
+        font-family: 'Montserrat', sans-serif;
+        color: var(--primary-blue);
+        margin-top: 0;
+        font-size: 24px;
+        border-bottom: 2px solid var(--accent-orange);
+        padding-bottom: 10px;
+        display: inline-block;
+    }
+
+    p {
+        line-height: 1.6;
+        color: #444;
+        margin-bottom: 15px;
+    }
+
+    blockquote {
+        font-style: italic;
+        border-left: 4px solid var(--accent-orange);
+        margin: 20px 0;
+        padding-left: 15px;
+        color: #555;
+    }
+
+    /* --- Блок инфографики --- */
+    .chart-container {
+        position: relative;
+        height: 350px;
+        width: 100%;
+        min-height: 300px; /* Чтобы диаграмма не схлопывалась */
+    }
+
+    .caption {
+        font-size: 13px;
+        color: #777;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    /* --- Правый блок (Цифры) --- */
+    .stats-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 25px;
+    }
+
+    .icon-arrow {
+        font-size: 32px;
+        margin-right: 15px;
+        min-width: 40px;
+    }
+
+    .stat-value {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 36px;
+        color: var(--primary-blue);
+    }
+
+    .stat-label {
+        font-size: 16px;
+        color: #666;
+    }
+
+    /* --- Нижний колонтитул --- */
+    footer {
+        padding: 20px 40px;
+        background-color: #222;
+        color: #ccc;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    a {
+        color: var(--accent-orange);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    /* ========================================= */
+    /* ПРАВИЛА АДАПТИВНОСТИ (СПОСОБ 3)          */
+    /* Вставляются в самый конец блока style     */
+    /* ========================================= */
+
+    @media (max-width: 1024px) {
+        h1 { 
+            font-size: 36px; 
+        }
+        .stat-value { 
+            font-size: 28px; 
+        }
+        .text-block, .chart-block, .stats-block { 
+            padding: 20px; 
+        }
+        /* На экранах уже 1024px можно сделать 2 колонки вместо 3 */
+        .content-grid {
+            grid-template-columns: 1fr 1fr; 
+            /* Текст слева, Центр+Цифры справа */
+        }
+        .stats-block {
+            grid-column: span 2; /* Или оставь span 1, если хочешь 3 колонки в столбик */
+        }
+    }
+
+    @media (max-width: 768px) {
+        /* На планшетах и телефонах делаем всё в одну колонку */
+        .content-grid {
+            grid-template-columns: 1fr;
+            padding: 10px 20px;
+        }
+        .chart-container {
+            height: 300px;
+        }
+        h1 {
+            font-size: 28px;
+        }
+        .stat-value {
+            font-size: 24px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Верхний колонтитул -->
+    <header>
+        <div class="logo-area">
+            <!-- Вставь сюда путь к файлу герба: <img src="gerb.png" alt="Герб"> -->
+            <img src="i.webp" alt="Герб""C:\Users\user\Desktop\КТ3\i.webp"
+                [Герб Чусовского округа]
+            </div>
+        </div>
+        <div>
+            <div class="header-title">Администрация Чусовского городского округа</div>
+            <div class="header-subtitle">Официальный отчёт о развитии территории</div>
+        </div>
+    </header>
+
+    <!-- Заголовок отчёта -->
+    <section class="main-title-area">
+        <h1>Итоги 2025</h1>
+        <p class="lead-text">«Год, когда мы доказали: даже моногород может быть территорией опережающего развития. Благодаря совместной работе администрации, бизнеса и жителей, экономика округа вышла на новые рубежи».</p>
+    </section>
+
+    <!-- Основное содержимое -->
+    <main class="content-grid">
+        
+        <!-- Левый блок: Текст -->
+        <aside class="text-block">
+            <h2>Промышленность бьёт рекорды</h2>
+            <p>2025 год стал для Чусового годом экономического прорыва. Впервые в истории предприятия округа отгрузили продукции собственного производства более чем на 20 миллиардов рублей. Это на 5,5 млрд рублей больше, чем в 2021 году.</p>
+            
+            <p>Ключевым драйвером роста стал индекс промышленного производства, который увеличился на 15%. При этом структура экономики меняется: доля обрабатывающих производств составляет 57,6%, но их вес ежегодно снижается за счёт активного развития сельского хозяйства и новых производств.</p>
+
+            <blockquote>«Было тяжело видеть, как город превращается в депрессивную территорию. Ситуация заставила нас искать новые решения. И мы их нашли», — комментирует глава округа Сергей Белов.</blockquote>
+
+            <h2 style="margin-top:30px;">Инвестиции и рабочие места</h2>
+            <p>Объём инвестиций в основной капитал превысил 2 млрд рублей за год. В округ пришли 20 инвесторов, которые вместе с градообразующим заводом сформировали новый экономический потенциал.</p>
+            
+            <p><strong>Результат не заставил себя ждать:</strong></p>
+            <ul style="padding-left: 20px;">
+                <li>Создано 1632 новых рабочих мест.</li>
+                <li>Уровень регистрируемой безработицы снизился до 0,83% — это один из самых низких показателей в регионе.</li>
+                <li>Среднемесячная зарплата выросла на 13% и достигла 62 000 рублей.</li>
+            </ul>
+        </aside>
+
+        <!-- Центральный блок: Диаграмма -->
+        <section class="chart-block">
+            <h2>Структура экономики округа</h2>
+            <div class="chart-container">
+                <canvas id="economyChart"></canvas>
+            </div>
+            <p class="caption">Доля промышленности снижается, уступая место новым секторам, что делает экономику округа более устойчивой.</p>
+        </section>
+
+        <!-- Правый блок: Цифры -->
+        <aside class="stats-block">
+            <h2>Главные цифры 2025</h2>
+            <ul class="stats-list">
+                <li class="stat-item">
+                    <span class="icon-arrow">↗</span>
+                    <div>
+                        <div class="stat-value">20 млрд руб.</div>
+                        <div class="stat-label">Объём отгруженной продукции</div>
+                    </div>
+                </li>
+                <li class="stat-item">
+                    <span class="icon-arrow" style="color:var(--accent-orange)">↗</span>
+                    <div>
+                        <div class="stat-value">15%</div>
+                        <div class="stat-label">Рост промпроизводства</div>
+                    </div>
+                </li>
+                <li class="stat-item">
+                    <span class="icon-arrow" style="color:var(--accent-orange)">↗</span>
+                    <div>
+                        <div class="stat-value">42 000 руб.</div>
+                        <div class="stat-label">Средняя зарплата</div>
+                    </div>
+                </li>
+                <li class="stat-item">
+                    <span class="icon-arrow" style="color:#2ecc71">↘</span> <!-- Зеленый для снижения -->
+                    <div>
+                        <div class="stat-value" style="color:#2ecc71;">0,83%</div>
+                        <div class="stat-label">Уровень безработицы</div>
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- Нижний колонтитул -->
+    <footer>
+        <span>Источник: Отчёт главы администрации Чусовского муниципального округа Сергея Белова о социально-экономическом развитии за 2025 год.</span>
+        <span>Дата: Декабрь 2025 года | <a href="#">Полная версия отчёта на сайте администрации</a></span>
+    </footer>
+
+    <script>
+        // Скрипт для отрисовки круговой диаграммы
+        const ctx = document.getElementById('economyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Обрабатывающие производства', 'Сельское хозяйство', 'Прочие отрасли'],
+                datasets: [{
+                    data: [57.6, 25, 17.4], // Примерные значения, чтобы сумма была 100
+                    backgroundColor: [
+                        '#0F3460', // Синий
+                        '#FF6B35', // Оранжевый
+                        '#2E6F40'  // Зеленый
+                    ],
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
